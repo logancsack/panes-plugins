@@ -1,6 +1,6 @@
 ---
 name: windows-computer
-description: Use when a task needs Windows: desktop Excel, Word or PowerPoint (macros, Power Query, PivotTables, add-ins, native file fidelity), Windows-only desktop software with no API (QuickBooks Desktop, SAP GUI, tax suites, legacy line-of-business apps), Windows installer or desktop app testing, or PowerShell on a real Windows desktop. Runs the work on a Panes Windows computer through the panes MCP server.
+description: "Use when a task needs Windows: desktop Excel, Word or PowerPoint (macros, Power Query, PivotTables, add-ins, native file fidelity), Windows-only desktop software with no API (QuickBooks Desktop, SAP GUI, tax suites, legacy line-of-business apps), Windows installer or desktop app testing, or PowerShell on a real Windows desktop. Runs the work on a Panes Windows computer through the panes MCP server."
 ---
 
 # Work on a Panes Windows computer

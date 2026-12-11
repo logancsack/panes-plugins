@@ -1,0 +1,16 @@
+{
+  "name": "panes",
+  "description": "Windows computers for AI agents, from Panes.",
+  "owner": {
+    "name": "Panes",
+    "email": "support@usepanes.com",
+    "url": "https://usepanes.com"
+  },
+  "plugins": [
+    {
+      "name": "panes",
+      "source": "./plugins/panes",
+      "description": "Give your agent a persistent Windows computer for Excel, Word, PowerPoint, Windows-only desktop apps and installer tests, through the Panes MCP server."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "panes": {
+      "url": "https://api.usepanes.com/mcp/agent",
+      "headers": {
+        "Authorization": "Bearer ${PANES_API_KEY}"
+      }
+    }
+  }
+}

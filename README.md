@@ -48,7 +48,9 @@ The install asks for your Panes API key and keeps it in your system keychain. Le
 
 ### Cursor
 
-Add to `~/.cursor/mcp.json` or `.cursor/mcp.json`:
+This repo is also a Cursor plugin marketplace (`.cursor-plugin/marketplace.json`), with the plugin in `plugins/panes`. After you install it, set `PANES_API_KEY` under **Plugins** → **Configure**.
+
+To add only the MCP server, add this to `~/.cursor/mcp.json` or `.cursor/mcp.json`:
 
 ```json
 {

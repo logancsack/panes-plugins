@@ -5,7 +5,7 @@ Panes is a hosted, remote MCP server. There is nothing to clone, build, download
 ## Cline
 
 1. Read the user's existing `cline_mcp_settings.json` first. Keep every server already in it.
-2. Add this entry under `mcpServers`:
+2. Add this entry under `mcpServers`. If your instructions name the server (Cline's marketplace uses `github.com/logancsack/panes-plugins`), use that name as the key instead of `panes`:
 
 ```json
 "panes": {
@@ -21,6 +21,16 @@ Panes is a hosted, remote MCP server. There is nothing to clone, build, download
    - If the user gives you a Panes API key, put it in place of `YOUR_PANES_API_KEY`. Don't echo it back or write it anywhere else.
    - If they don't have one, leave the placeholder. The server still connects, and the `catalog`, `signup` and `signup_verify` tools work without a key. The user can also create a key at https://usepanes.com/signup and replace the placeholder later.
 4. Check the connection by calling the `catalog` tool. It needs no key and returns the Windows templates and hourly prices.
+   - If MCP tools aren't available in this session yet, check from the shell instead. A plain GET returns "Method Not Allowed", which is normal for Streamable HTTP. Call the tool with a POST:
+
+```sh
+curl -s https://api.usepanes.com/mcp/agent \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"catalog","arguments":{}}}'
+```
+
+   A JSON result listing the `windows` and `windows-16gb` templates means the server is reachable.
 
 ## Other clients
 

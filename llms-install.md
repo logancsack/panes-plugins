@@ -35,6 +35,7 @@ curl -s https://api.usepanes.com/mcp/agent \
 ## Other clients
 
 - Claude Code: `claude plugin marketplace add logancsack/panes-plugins`, then `claude plugin install panes@panes`.
+- Gemini CLI: `gemini extensions install https://github.com/logancsack/panes-plugins`. It asks for the key and stores it in the system keychain.
 - Codex: `codex mcp add panes --url https://api.usepanes.com/mcp/agent --bearer-token-env-var PANES_API_KEY`.
 - Any client: Streamable HTTP at `https://api.usepanes.com/mcp/agent` with the header `Authorization: Bearer <key>`.
 

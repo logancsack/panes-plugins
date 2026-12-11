@@ -1,0 +1,26 @@
+{
+  "name": "panes",
+  "version": "0.1.0",
+  "description": "Persistent Windows computers for AI agents: desktop Excel, Word and PowerPoint, Windows-only business software and installer tests, with a browser viewer for the person in the loop.",
+  "author": {
+    "name": "Panes",
+    "email": "support@usepanes.com"
+  },
+  "homepage": "https://usepanes.com",
+  "repository": "https://github.com/logancsack/panes-plugins",
+  "license": "MIT",
+  "keywords": ["windows", "excel", "word", "powerpoint", "office", "desktop", "computer-use", "mcp", "rpa", "testing"],
+  "logo": ".claude-plugin/icon.png",
+  "skills": "skills/",
+  "mcpServers": "mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "PANES_API_KEY": {
+        "type": "string",
+        "title": "Panes API key",
+        "description": "Create one at https://usepanes.com/signup. Without it the server still answers catalog, signup and signup_verify."
+      }
+    }
+  }
+}

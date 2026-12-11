@@ -10,7 +10,7 @@ Panes gives you a persistent Windows Server 2025 desktop (Remote Desktop Service
 ## Before you start
 
 1. Call `catalog`. It lists templates, hourly prices and `office_status` for each template. Tell the user which size you will use and its hourly price.
-2. If `account` fails with an auth error, the user has no key set. Either ask them to create one at https://usepanes.com/signup and set `PANES_API_KEY` in the environment that starts this agent, then restart the session; or, if they want you to do it, use `signup` and `signup_verify` with an inbox they can read. Never ask for or store card numbers. Funding uses `topup_quote` and `topup_pay`, which returns a checkout URL the user opens. Only pay once per quote; if a payment reply is lost, call `topup_status` instead of paying again.
+2. If `account` fails with an auth error, the user has no key set. Either ask them to create one at https://usepanes.com/signup and set `PANES_API_KEY` in the environment that starts this agent (in Gemini CLI: `gemini extensions config panes PANES_API_KEY`), then restart the session; or, if they want you to do it, use `signup` and `signup_verify` with an inbox they can read. Never ask for or store card numbers. Funding uses `topup_quote` and `topup_pay`, which returns a checkout URL the user opens. Only pay once per quote; if a payment reply is lost, call `topup_status` instead of paying again.
 3. Check `account` for balance. If it is too low for the task, tell the user before creating anything.
 
 ## Choose a template

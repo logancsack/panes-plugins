@@ -1,0 +1,23 @@
+{
+  "name": "panes",
+  "version": "0.1.0",
+  "description": "Windows computers for AI agents: PowerShell, desktop apps, files and screenshots, with a browser viewer. Desktop Office works with an eligible Microsoft 365 plan.",
+  "contextFileName": "plugins/panes/skills/windows-computer/SKILL.md",
+  "mcpServers": {
+    "panes": {
+      "type": "http",
+      "url": "https://api.usepanes.com/mcp/agent",
+      "headers": {
+        "Authorization": "Bearer ${PANES_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Panes API key",
+      "description": "Create one at https://usepanes.com/signup. Leave it empty to check prices or sign up from Gemini first.",
+      "envVar": "PANES_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

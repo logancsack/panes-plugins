@@ -1,8 +1,8 @@
-# Panes for Claude Code, Codex, Cursor and Cline
+# Panes for Claude Code, Codex, Gemini CLI, Cursor and Cline
 
 [Panes](https://usepanes.com) gives AI agents persistent Windows computers. Your agent runs on macOS, Linux or in the cloud; the Windows work runs on a Panes computer it controls through MCP. Use it for desktop Excel, Word and PowerPoint, Windows-only software with no API (QuickBooks Desktop, SAP GUI, tax suites, legacy line-of-business apps), installer and desktop app tests, and PowerShell on a real Windows desktop. You watch or take over in a browser viewer.
 
-This repository holds the Panes plugin for Claude Code and the setup for other MCP clients. The MCP server is hosted at `https://api.usepanes.com/mcp/agent` (Streamable HTTP). It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.logancsack%2Fpanes/versions/latest) as `io.github.logancsack/panes`.
+This repository holds the Panes plugin for Claude Code, the Panes extension for Gemini CLI and the setup for other MCP clients. The MCP server is hosted at `https://api.usepanes.com/mcp/agent` (Streamable HTTP). It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.logancsack%2Fpanes/versions/latest) as `io.github.logancsack/panes`.
 
 ## 1. Get a key
 
@@ -37,6 +37,14 @@ claude mcp add --transport http panes https://api.usepanes.com/mcp/agent \
 ```bash
 codex mcp add panes --url https://api.usepanes.com/mcp/agent --bearer-token-env-var PANES_API_KEY
 ```
+
+### Gemini CLI (extension)
+
+```bash
+gemini extensions install https://github.com/logancsack/panes-plugins
+```
+
+The install asks for your Panes API key and keeps it in your system keychain. Leave it empty to look at prices or sign up from Gemini first, then set it with `gemini extensions config panes PANES_API_KEY`. The extension adds the `panes` MCP server and the same Windows computer instructions as the Claude Code skill.
 
 ### Cursor
 

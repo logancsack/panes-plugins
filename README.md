@@ -1,8 +1,8 @@
-# Panes for Claude Code, Codex, Gemini CLI, Cursor and Cline
+# Panes for Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline
 
 [Panes](https://usepanes.com) gives AI agents persistent Windows computers. Your agent runs on macOS, Linux or in the cloud; the Windows work runs on a Panes computer it controls through MCP. Use it for desktop Excel, Word and PowerPoint, Windows-only software with no API (QuickBooks Desktop, SAP GUI, tax suites, legacy line-of-business apps), installer and desktop app tests, and PowerShell on a real Windows desktop. You watch or take over in a browser viewer.
 
-This repository holds the Panes plugin for Claude Code, the Panes extension for Gemini CLI and the setup for other MCP clients. The MCP server is hosted at `https://api.usepanes.com/mcp/agent` (Streamable HTTP). It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.logancsack%2Fpanes/versions/latest) as `io.github.logancsack/panes`.
+This repository holds the Panes plugin for Claude Code, the Panes extension for Gemini CLI and the setup for Claude and other MCP clients. The MCP server is hosted at `https://api.usepanes.com/mcp/agent` (Streamable HTTP). It is also listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.logancsack%2Fpanes/versions/latest) as `io.github.logancsack/panes`.
 
 ## 1. Get a key
 
@@ -80,6 +80,12 @@ Add to `cline_mcp_settings.json`, with your key in place of `YOUR_PANES_API_KEY`
   }
 }
 ```
+
+### Claude, Claude Desktop and Cowork (custom connector)
+
+In Claude, open **Customize** → **Connectors**, click **+ Add**, then **Add custom connector**. Enter `https://api.usepanes.com/mcp/agent` and click **Continue**. Under **Sign-in method** choose **API key**, set **Send as** to **Authorization: Bearer**, paste your key and click **Add**. Turn Panes on in a conversation from **+** → **Connectors**.
+
+These steps are for individual plans. On Team and Enterprise plans, an owner should add `https://api.usepanes.com/mcp` with **OAuth** instead, so each member signs in with their own Panes account and approves each action on Panes. An API-key connector added for the whole organization gives every member full control of that Panes account, including creating new API keys. Custom connectors can't use Claude's file transfers, so files move through the Panes file tools (up to 1 MiB each). Steps follow [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp); see also [Give Claude a Windows computer](https://usepanes.com/use-cases/claude-connector).
 
 ### Any other MCP client
 

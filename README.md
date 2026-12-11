@@ -85,7 +85,7 @@ Add to `cline_mcp_settings.json`, with your key in place of `YOUR_PANES_API_KEY`
 
 In Claude, open **Customize** → **Connectors**, click **+ Add**, then **Add custom connector**. Enter `https://api.usepanes.com/mcp/agent` and click **Continue**. Under **Sign-in method** choose **API key**, set **Send as** to **Authorization: Bearer**, paste your key and click **Add**. Turn Panes on in a conversation from **+** → **Connectors**.
 
-On Team and Enterprise plans an owner adds the connector under **Organization settings** → **Connectors**, and everyone who uses it shares that key and its prepaid balance. Custom connectors can't use Claude's file transfers, so files move through the Panes file tools (up to 1 MiB each). Steps follow [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp); see also [Give Claude a Windows computer](https://usepanes.com/use-cases/claude-connector).
+These steps are for individual plans. On Team and Enterprise plans, an owner should add `https://api.usepanes.com/mcp` with **OAuth** instead, so each member signs in with their own Panes account and approves each action on Panes. An API-key connector added for the whole organization gives every member full control of that Panes account, including creating new API keys. Custom connectors can't use Claude's file transfers, so files move through the Panes file tools (up to 1 MiB each). Steps follow [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp); see also [Give Claude a Windows computer](https://usepanes.com/use-cases/claude-connector).
 
 ### Any other MCP client
 

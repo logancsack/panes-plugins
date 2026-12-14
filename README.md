@@ -1,3 +1,10 @@
+<a href="https://usepanes.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/panes-dark.svg">
+    <img src="assets/panes-light.svg" alt="Panes" width="180">
+  </picture>
+</a>
+
 # Panes for Claude, Claude Code, Codex, Gemini CLI, Cursor and Cline
 
 [Panes](https://usepanes.com) gives AI agents persistent Windows computers. Your agent runs on macOS, Linux or in the cloud; the Windows work runs on a Panes computer it controls through MCP. Use it for desktop Excel, Word and PowerPoint, Windows-only software with no API (QuickBooks Desktop, SAP GUI, tax suites, legacy line-of-business apps), installer and desktop app tests, and PowerShell on a real Windows desktop. You watch or take over in a browser viewer.

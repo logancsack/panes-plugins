@@ -106,6 +106,8 @@ Ask your agent:
 - "Create a Panes Windows computer, install our MSI, launch the app and screenshot the first screen."
 - "Run this PowerShell script on a Panes Windows computer and show me the output."
 
+For CI, [`examples/windows-installer-test`](examples/windows-installer-test) is a Python script that installs an MSI or EXE on a fresh computer, checks it, saves a screenshot and deletes the computer.
+
 Tools include `catalog`, `account`, `machine_create`, `exec`, `file_read`, `file_write`, `screenshot`, `input`, `viewer`, `snapshot`, `fork`, `template_create` and `machine_stop`.
 
 ## Limits to know

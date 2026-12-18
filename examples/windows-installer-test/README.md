@@ -19,11 +19,11 @@ export PANES_API_KEY=...   # from https://usepanes.com/signup
   --launch "C:\Program Files\7-Zip\7zFM.exe"
 ```
 
-Results go to a folder named after the installer: `result.json`, `install.log` (MSI only) and `screenshot.png` (with `--launch`).
+Results go to a folder named after the installer: `result.json`, `install.log` (MSI only) and `screenshot.png` (with `--launch`). `--timeout` sets how long the installer may run, 900 seconds by default. A timed-out install fails with `installer_timed_out: true`, and the script still saves what it collected.
 
 ## Our run
 
-[`sample/`](sample) holds the result and screenshot from a run on December 18, 2026, using the 64-bit 7-Zip 26.06 MSI from the [project's GitHub release](https://github.com/ip7z/7zip/releases/tag/26.06). msiexec exited 0, the new entry was `7-Zip 26.06 (x64 edition)`, and `7z i` printed the version. The run took 14 seconds from create to delete and was billed $0.0013 at $0.33 an hour. Another passing run took 17 seconds. A new computer can take about a minute to be ready, so allow for that in CI timeouts.
+[`sample/`](sample) holds the result and screenshot from a run on December 18, 2026, using the 64-bit 7-Zip 26.06 MSI from the [project's GitHub release](https://github.com/ip7z/7zip/releases/tag/26.06). msiexec exited 0, the new entry was `7-Zip 26.06 (x64 edition)`, and `7z i` printed the version. The run took 14 seconds from create to delete and was billed $0.0013 at $0.33 an hour. We also forced two failures, a smoke command that exits 3 and `--timeout 1`. Both exited 1, wrote `result.json` and deleted their computers. They took 55 and 53 seconds, mostly waiting for a new computer. A new computer can take about a minute to be ready, so allow for that in CI timeouts.
 
 ## Limits
 

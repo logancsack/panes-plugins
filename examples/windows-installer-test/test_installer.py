@@ -30,6 +30,7 @@ def main():
     a.add_argument("installer", type=pathlib.Path)
     a.add_argument("--smoke", help="PowerShell to run after the install; it must exit 0")
     a.add_argument("--launch", help="program to open on the desktop for the screenshot")
+    a.add_argument("--timeout", type=int, default=900, help="seconds the installer may run")
     args = a.parse_args()
     out = args.installer.with_suffix("")
     out.mkdir(exist_ok=True)
@@ -50,7 +51,10 @@ def main():
             run = f"""(Start-Process msiexec -ArgumentList '/i','"{remote}"','/qn','/norestart','/l*v','C:\\work\\install.log' -Wait -PassThru).ExitCode"""
         else:  # many EXE installers take /S; check the flag for yours
             run = f"(Start-Process '{remote}' -ArgumentList '/S' -Wait -PassThru).ExitCode"
-        result["installer_exit_code"] = int(machine.exec(run, desktop=False, timeout_s=900).stdout.strip())
+        r = machine.exec(run, desktop=False, timeout_s=args.timeout)
+        result["installer_timed_out"] = r.timed_out
+        code = r.stdout.strip()  # empty if the installer was still running at the timeout
+        result["installer_exit_code"] = int(code) if code.lstrip("-").isdigit() else None
         after = set(machine.exec(UNINSTALL, desktop=False).stdout.splitlines())
         result["new_uninstall_entries"] = sorted(after - before)
 
@@ -63,12 +67,15 @@ def main():
             (out / "screenshot.png").write_bytes(machine.screenshot())
         if msi:
             (out / "install.log").write_bytes(machine.files.read("C:\\work\\install.log"))
+    except Exception as e:  # keep what was collected and report the failure
+        result["error"] = f"{type(e).__name__}: {e}"
     finally:
         machine.delete()
         result["computer_seconds"] = round(time.monotonic() - began)
 
-    result["passed"] = (result["installer_exit_code"] in (0, 3010)  # 3010: installed, restart needed
-                        and bool(result["new_uninstall_entries"])
+    result["passed"] = ("error" not in result
+                        and result.get("installer_exit_code") in (0, 3010)  # 3010: installed, restart needed
+                        and bool(result.get("new_uninstall_entries"))
                         and result.get("smoke", {}).get("exit_code", 0) == 0)
     (out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

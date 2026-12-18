@@ -1,0 +1,15 @@
+{
+  "installer": "7z2606-x64.msi",
+  "sha256": "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f",
+  "ready_seconds": 2,
+  "installer_exit_code": 0,
+  "new_uninstall_entries": [
+    "7-Zip 26.06 (x64 edition)|26.06.00.0"
+  ],
+  "smoke": {
+    "exit_code": 0,
+    "stdout": "7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06"
+  },
+  "computer_seconds": 14,
+  "passed": true
+}

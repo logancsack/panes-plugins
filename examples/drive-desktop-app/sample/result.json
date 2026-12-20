@@ -1,0 +1,18 @@
+{
+  "text": "Invoice 1042 approved",
+  "steps": [
+    "notepad-open",
+    "typed",
+    "save-as",
+    "saved"
+  ],
+  "ready_seconds": 2,
+  "dialog_closed": true,
+  "window_titles": [
+    "note - Notepad"
+  ],
+  "saved_text": "Invoice 1042 approved",
+  "matches": true,
+  "computer_seconds": 14,
+  "passed": true
+}

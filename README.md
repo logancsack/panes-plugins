@@ -108,6 +108,8 @@ Ask your agent:
 
 For CI, [`examples/windows-installer-test`](examples/windows-installer-test) is a Python script that installs an MSI or EXE on a fresh computer, checks it, saves a screenshot and deletes the computer.
 
+[`examples/drive-desktop-app`](examples/drive-desktop-app) drives a desktop app with no API: it finds Notepad's boxes and buttons by name, saves a file through the Save As dialog and checks the downloaded file.
+
 Tools include `catalog`, `account`, `machine_create`, `exec`, `file_read`, `file_write`, `screenshot`, `input`, `viewer`, `snapshot`, `fork`, `template_create` and `machine_stop`.
 
 ## Limits to know

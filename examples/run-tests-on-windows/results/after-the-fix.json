@@ -1,0 +1,23 @@
+{
+  "project": "fixed",
+  "seconds": {
+    "computer_ready": 2.3,
+    "copy_project": 1.9,
+    "setup": 0.5,
+    "tests": 0.7,
+    "total": 6.0
+  },
+  "computer": "started",
+  "setup": [
+    "Python 3.15.3 (tags/v3.15.3:3c3c05e, Dec  8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)]"
+  ],
+  "exit_code": 0,
+  "tests": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failed": [],
+  "computer_after": "deleted"
+}

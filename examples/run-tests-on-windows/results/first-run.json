@@ -1,0 +1,30 @@
+{
+  "project": "sample",
+  "seconds": {
+    "computer_ready": 2.5,
+    "copy_project": 1.9,
+    "setup": 21.0,
+    "tests": 0.9,
+    "total": 33.1
+  },
+  "computer": "created",
+  "setup": [
+    "installed Python",
+    "installed requirements",
+    "Python 3.15.3 (tags/v3.15.3:3c3c05e, Dec  8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)]"
+  ],
+  "exit_code": 1,
+  "tests": {
+    "tests": 2,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failed": [
+    {
+      "test": "test_report.test_checksum_matches_the_file",
+      "message": "AssertionError: assert '46cec8c0468a...739376c6ef792' == 'dec66239d852...71160a968fda9'\n  \n  - dec66239d8526c98c949143895ce3a97cfa0e44663097a330c971160a968fda9\n  + 46cec8c0468a272fef0380db56386cd71d2cf38e7968732bef8739376c6ef792"
+    }
+  ],
+  "computer_after": "stopped (costs nothing until the next run)"
+}

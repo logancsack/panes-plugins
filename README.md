@@ -110,6 +110,8 @@ For CI, [`examples/windows-installer-test`](examples/windows-installer-test) is 
 
 [`examples/drive-desktop-app`](examples/drive-desktop-app) drives a desktop app with no API: it finds Notepad's boxes and buttons by name, saves a file through the Save As dialog and checks the downloaded file.
 
+[`examples/run-tests-on-windows`](examples/run-tests-on-windows) runs a Python project's tests on Windows from a Linux or Mac agent, and keeps the computer stopped between runs so later runs skip setup.
+
 Tools include `catalog`, `account`, `machine_create`, `exec`, `file_read`, `file_write`, `screenshot`, `input`, `viewer`, `snapshot`, `fork`, `template_create` and `machine_stop`.
 
 ## Limits to know

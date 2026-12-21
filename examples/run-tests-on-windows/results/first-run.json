@@ -3,9 +3,9 @@
   "seconds": {
     "computer_ready": 2.5,
     "copy_project": 1.9,
-    "setup": 21.0,
+    "setup": 22.3,
     "tests": 0.9,
-    "total": 33.1
+    "total": 33.6
   },
   "computer": "created",
   "setup": [

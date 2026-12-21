@@ -59,6 +59,7 @@ if (-not (Test-Path C:\tests\venv\Scripts\python.exe)) {
   & C:\py\python.exe -m venv C:\tests\venv
   if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
+Set-Location C:\tests\project  # so "-e ." and other relative paths resolve
 $req = 'C:\tests\project\requirements.txt'
 if (Test-Path $req) {
   $hash = (Get-FileHash $req -Algorithm SHA256).Hash
@@ -75,6 +76,7 @@ if (Test-Path $req) {
 TEST = r"""
 Remove-Item C:\tests\junit.xml -ErrorAction SilentlyContinue
 Set-Location C:\tests\project
+$env:PYTHONUNBUFFERED = '1'  # so the output so far comes back if the run times out
 & C:\tests\venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --junitxml C:\tests\junit.xml
 exit $LASTEXITCODE
 """
@@ -152,10 +154,12 @@ def main():
             raise RuntimeError(f"setup failed ({r.exit_code}): {(r.stderr or r.stdout)[-800:]}")
         result["setup"] = r.stdout.strip().splitlines()
         lap("setup")
-        tests = run(machine, TEST, args.timeout)
+        tests = machine.exec(TEST, timeout_s=args.timeout)
         lap("tests")
-        result["exit_code"] = tests.exit_code
         (args.out / "pytest-output.txt").write_text(tests.stdout + tests.stderr)
+        if tests.timed_out:
+            raise TimeoutError(f"the tests timed out after {args.timeout} s; see pytest-output.txt")
+        result["exit_code"] = tests.exit_code
         junit = machine.files.read(r"C:\tests\junit.xml")
         (args.out / "junit.xml").write_bytes(junit)
         root = ET.fromstring(junit)

@@ -19,27 +19,28 @@ The project needs a `requirements.txt` that includes pytest. Options:
 
 Results go to `./windows-test-run`:
 - `result.json`, with each failed test and its message, the Python version and how long each step took.
-- pytest's output.
+- pytest's output, saved even when the tests time out.
 - Its JUnit XML.
 
 ## How it works
 
 1. Finds the computer by name, and starts it if it's stopped. If none exists, it creates one.
 2. Zips the project and uploads it through the files API. The zip leaves out `.git`, virtual environments, caches and `.env` files.
-3. On the first run, downloads Python 3.15.3 from python.org and checks its SHA-256. It then makes a virtual environment and installs `requirements.txt`. Requirements are reinstalled only when that file changes.
+3. On the first run, downloads Python 3.15.3 from python.org and checks its SHA-256. It then makes a virtual environment and installs `requirements.txt` from the project folder, so a line like `-e .` works. Requirements are reinstalled only when that file changes.
 4. Runs `python -m pytest`, downloads the JUnit XML, and stops (or deletes) the computer.
 
 ## Our runs (December 21, 2026)
 
 [`sample/`](sample) writes a CSV report and returns the SHA-256 the file should have. Both of its tests pass on Linux.
 
-- **First run** ([`results/first-run.json`](results/first-run.json)). The script created a computer and installed Python and pytest in 21 seconds. One test failed: on Windows, Python's text mode wrote `\r\n` line endings, so the file's hash didn't match. The run took 33 seconds.
-- **After the fix** ([`results/after-the-fix.json`](results/after-the-fix.json)). The fix is one argument: `open(path, "w", encoding="utf-8", newline="\n")`. The next run started the stopped computer in 2.3 seconds and skipped setup. Both tests passed in 0.7 seconds. The whole run took 6 seconds, including deleting the computer.
-- **A forced timeout.** We added a test that sleeps for two minutes and ran with `--timeout 15`. The script reported the timeout, exited 1 and stopped the computer.
+- **First run** ([`results/first-run.json`](results/first-run.json)). The script created a computer and installed Python and pytest in 22 seconds. One test failed: on Windows, Python's text mode wrote `\r\n` line endings, so the file's hash didn't match. The run took 34 seconds.
+- **After the fix** ([`results/after-the-fix.json`](results/after-the-fix.json)). The fix is one argument: `open(path, "w", encoding="utf-8", newline="\n")`. The next run started the stopped computer in 2.5 seconds and skipped setup. Both tests passed in 0.7 seconds. The whole run took 6 seconds, including deleting the computer.
+- **A forced timeout.** We added a test that sleeps for two minutes and ran with `--timeout 20`. The script reported the timeout, saved pytest's output up to that point (the two tests that passed), exited 1 and stopped the computer.
+- **An editable install.** A separate project whose `requirements.txt` starts with `-e .` installed itself and passed.
 
 An earlier version of the script showed what a timeout can leave behind. The timeout ended PowerShell, but the Python it started kept running. A stopped computer keeps memory, so on the next start that Python still held the project folder open, and the copy failed. The script now ends leftover Python before each run and after a timeout. To check this, we left two Python processes running in the project folder; the next run ended them and passed.
 
-Billing recorded 84 seconds for the computer that ran the final script ($0.0077 at $0.33 an hour). It cost nothing while stopped.
+Billing recorded 73 seconds for the computer that ran the final script three times ($0.0067 at $0.33 an hour). It cost nothing while stopped.
 
 ## Limits
 

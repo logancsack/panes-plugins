@@ -1,0 +1,425 @@
+{
+ "size": [
+  1024,
+  768
+ ],
+ "display": [
+  1024,
+  768
+ ],
+ "tools_entry": {
+  "type": "computer_toolset_20260801",
+  "configs": {
+   "hold_key": {
+    "enabled": false
+   }
+  }
+ },
+ "results": [
+  {
+   "call": "left_click",
+   "input": {
+    "coordinate": [
+     0,
+     0
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Clicked."
+   ],
+   "ms": 245
+  },
+  {
+   "call": "left_click",
+   "input": {
+    "coordinate": [
+     100,
+     100
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Clicked."
+   ],
+   "ms": 239
+  },
+  {
+   "call": "right_click",
+   "input": {
+    "coordinate": [
+     200,
+     150
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Right-clicked."
+   ],
+   "ms": 251
+  },
+  {
+   "call": "middle_click",
+   "input": {
+    "coordinate": [
+     300,
+     200
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Middle-clicked."
+   ],
+   "ms": 254
+  },
+  {
+   "call": "double_click",
+   "input": {
+    "coordinate": [
+     400,
+     250
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Double-clicked."
+   ],
+   "ms": 249
+  },
+  {
+   "call": "triple_click",
+   "input": {
+    "coordinate": [
+     500,
+     300
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Triple-clicked."
+   ],
+   "ms": 256
+  },
+  {
+   "call": "mouse_move",
+   "input": {
+    "coordinate": [
+     640,
+     360
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Moved the mouse."
+   ],
+   "ms": 273
+  },
+  {
+   "call": "cursor_position",
+   "input": {},
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "X=640,Y=360"
+   ],
+   "ms": 441
+  },
+  {
+   "call": "left_mouse_down",
+   "input": {},
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Left mouse button pressed."
+   ],
+   "ms": 250
+  },
+  {
+   "call": "mouse_move",
+   "input": {
+    "coordinate": [
+     700,
+     400
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Moved the mouse."
+   ],
+   "ms": 251
+  },
+  {
+   "call": "left_mouse_up",
+   "input": {},
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Left mouse button released."
+   ],
+   "ms": 252
+  },
+  {
+   "call": "left_click_drag",
+   "input": {
+    "start_coordinate": [
+     100,
+     500
+    ],
+    "coordinate": [
+     600,
+     500
+    ]
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "Panes refused the input: Request may have been applied; inspect the machine before retrying."
+   ],
+   "ms": 302041
+  },
+  {
+   "call": "scroll",
+   "input": {
+    "scroll_direction": "down",
+    "scroll_amount": 3,
+    "coordinate": [
+     800,
+     400
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Scrolled down."
+   ],
+   "ms": 243
+  },
+  {
+   "call": "scroll",
+   "input": {
+    "scroll_direction": "up",
+    "scroll_amount": 2
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Scrolled up."
+   ],
+   "ms": 244
+  },
+  {
+   "call": "left_click",
+   "input": {
+    "coordinate": [
+     900,
+     600
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Clicked."
+   ],
+   "ms": 250
+  },
+  {
+   "call": "key",
+   "input": {
+    "text": "ctrl+shift+a"
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Pressed ctrl+shift+a."
+   ],
+   "ms": 435
+  },
+  {
+   "call": "key",
+   "input": {
+    "text": "Page_Down"
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Pressed Page_Down."
+   ],
+   "ms": 308
+  },
+  {
+   "call": "key",
+   "input": {
+    "text": "BackSpace",
+    "repeat": 3
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Pressed BackSpace."
+   ],
+   "ms": 428
+  },
+  {
+   "call": "key",
+   "input": {
+    "text": "F5"
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Pressed F5."
+   ],
+   "ms": 308
+  },
+  {
+   "call": "type",
+   "input": {
+    "text": "Hello, World! 123"
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Typed."
+   ],
+   "ms": 1501
+  },
+  {
+   "call": "zoom",
+   "input": {
+    "region": [
+     0,
+     0,
+     320,
+     200
+    ]
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    {
+     "image": [
+      1024,
+      640
+     ]
+    }
+   ],
+   "ms": 290
+  },
+  {
+   "call": "screenshot",
+   "input": {},
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    {
+     "image": [
+      1024,
+      768
+     ]
+    }
+   ],
+   "ms": 282
+  },
+  {
+   "call": "wait",
+   "input": {
+    "duration": 1
+   },
+   "is_error": false,
+   "toolset_name": "computer",
+   "result": [
+    "Waited 1s."
+   ],
+   "ms": 1001
+  },
+  {
+   "call": "scroll",
+   "input": {
+    "scroll_direction": "left",
+    "scroll_amount": 1
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "Panes scrolls up and down only. To move sideways, use the Left and Right keys or drag the scroll bar."
+   ],
+   "ms": 0
+  },
+  {
+   "call": "left_click",
+   "input": {
+    "coordinate": [
+     1074,
+     10
+    ]
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "[1074, 10] is outside the 1024x768 screenshot"
+   ],
+   "ms": 0
+  },
+  {
+   "call": "key",
+   "input": {
+    "text": "notakey"
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "Panes refused the input: invalid input: action 0: unsupported key name"
+   ],
+   "ms": 239
+  },
+  {
+   "call": "wait",
+   "input": {
+    "duration": 999
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "duration must be 0 to 30 seconds"
+   ],
+   "ms": 0
+  },
+  {
+   "call": "left_click",
+   "input": {
+    "coordinate": [
+     10,
+     10
+    ],
+    "text": "shift"
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "Panes can't hold a key during a click, drag or scroll. Use keyboard shortcuts instead, such as shift+End to select."
+   ],
+   "ms": 0
+  },
+  {
+   "call": "hold_key",
+   "input": {
+    "text": "shift",
+    "duration": 1
+   },
+   "is_error": true,
+   "toolset_name": "computer",
+   "result": [
+    "The computer toolset member 'hold_key' is not available in this environment."
+   ],
+   "ms": 0
+  }
+ ]
+}

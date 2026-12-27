@@ -1,0 +1,104 @@
+shown
+mark start
+down Left 0 0
+up Left 0 0
+mark corner
+down Left 100 100
+up Left 100 100
+mark left
+down Right 200 150
+up Right 200 150
+mark right
+down Middle 300 200
+up Middle 300 200
+mark middle
+down Left 400 250
+up Left 400 250
+down Left 400 250
+double Left 400 250
+up Left 400 250
+mark double
+down Left 500 300
+up Left 500 300
+down Left 500 300
+double Left 500 300
+up Left 500 300
+down Left 500 300
+up Left 500 300
+mark triple
+mark cursor
+down Left 640 360
+drag 700 400
+up Left 700 400
+mark down-move-up
+down Left 100 500
+drag 162 500
+drag 225 500
+drag 287 500
+drag 350 500
+drag 412 500
+drag 475 500
+up Left 475 500
+mark drag
+wheel -120 800 400
+wheel -240 800 400
+mark scroll-down
+wheel 120 800 400
+wheel 120 800 400
+mark scroll-up
+down Left 900 600
+up Left 900 600
+mark refocus
+key ControlKey, Control
+key ShiftKey, Shift, Control
+key A, Shift, Control
+char 1
+mark chord
+key Next
+key Back
+char 8
+key Back
+char 8
+key Back
+char 8
+key F5
+mark keys
+key ShiftKey, Shift
+key H, Shift
+char 72
+key E
+char 101
+key L
+char 108
+key L
+char 108
+key O
+char 111
+key Oemcomma
+char 44
+key Space
+char 32
+key ShiftKey, Shift
+key W, Shift
+char 87
+key O
+char 111
+key R
+char 114
+key L
+char 108
+key D
+char 100
+key ShiftKey, Shift
+key D1, Shift
+char 33
+key Space
+char 32
+key D1
+char 49
+key D2
+char 50
+key D3
+char 51
+mark type
+mark end

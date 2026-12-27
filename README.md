@@ -112,6 +112,8 @@ For CI, [`examples/windows-installer-test`](examples/windows-installer-test) is 
 
 [`examples/run-tests-on-windows`](examples/run-tests-on-windows) runs a Python project's tests on Windows from a Linux or Mac agent, and keeps the computer stopped between runs so later runs skip setup.
 
+[`examples/claude-computer-use`](examples/claude-computer-use) connects Claude's computer use tool to a Panes computer: a driver for the Anthropic Python SDK's computer toolset, a script that gives Claude a task, and the tests we ran.
+
 Tools include `catalog`, `account`, `machine_create`, `exec`, `file_read`, `file_write`, `screenshot`, `input`, `viewer`, `snapshot`, `fork`, `template_create` and `machine_stop`.
 
 ## Limits to know
